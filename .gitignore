@@ -23,6 +23,7 @@ error.log
 # 编辑器与系统
 .vscode/
 .idea/
+.dsh/
 Thumbs.db
 Desktop.ini
 .DS_Store

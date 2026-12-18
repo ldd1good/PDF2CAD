@@ -2,7 +2,7 @@
 
 ## 简体中文
 
-PDF2CAD v1.1.0 提升了尺寸标注还原准确性与通用兼容性，并新增 AutoCAD 2000+ LWPOLYLINE 输出与多项性能优化。
+PDF2CAD v1.0.0 提升了尺寸标注还原准确性与通用兼容性，并新增 AutoCAD 2000+ LWPOLYLINE 输出与多项性能优化。
 
 ### 核心亮点
 
@@ -39,21 +39,20 @@ PDF2CAD v1.1.0 提升了尺寸标注还原准确性与通用兼容性，并新�
 
 | 文件 | 平台 / 目标环境 | 说明 |
 |---|---|---|
-| `PDF2CAD-1.1.0-win64.7z` | Windows 10/11 x64 | 便携版 Windows 构建：用 7-Zip 解压后运行 `PDF2CAD.exe`，无需 Python。 |
-| `PDF2CAD-1.1.0-source.7z` | 源代码 | 完整源代码。 |
+| `PDF2CAD-1.0.0-win64.7z` | Windows 10/11 x64 | 便携版 Windows 构建：用 7-Zip 解压后运行 `PDF2CAD.exe`，无需 Python。 |
+| `PDF2CAD-1.0.0-source.7z` | 源代码 | 完整源代码。 |
 
 ```text
-0c907f37ef735831f0b8513d89033bba2102587796a463e8a0a593e53057131f  PDF2CAD-1.1.0-win64.7z
-3c999e1a90f65a1a7c4f1c193064a84c081ed0db792bd69b386b364f1870acb3  PDF2CAD-1.1.0-source.7z
+3776cb25e1f61b93ccd41ef78300f71bb7161b12909db9575b8c54f5cdf39953  PDF2CAD-1.0.0-win64.7z
+46ebd1ece6c30bb83403591c6c0fed819d0ffa88b760b86f8d767013432eb52a  PDF2CAD-1.0.0-source.7z
 ```
 
-**完整变更记录**：https://github.com/zly258/PDF2CAD/compare/v1.0.0...v1.1.0
 
 ---
 
 ## English
 
-PDF2CAD v1.1.0 improves dimension annotation fidelity and general compatibility, and adds AutoCAD 2000+ LWPOLYLINE output plus several performance optimizations.
+PDF2CAD v1.0.0 improves dimension annotation fidelity and general compatibility, and adds AutoCAD 2000+ LWPOLYLINE output plus several performance optimizations.
 
 ### Highlights
 
@@ -90,12 +89,11 @@ PDF2CAD v1.1.0 improves dimension annotation fidelity and general compatibility,
 
 | File | Platform / Target | Notes |
 |---|---|---|
-| `PDF2CAD-1.1.0-win64.7z` | Windows 10/11 x64 | Portable Windows build: unpack with 7-Zip and run `PDF2CAD.exe`; no Python required. |
-| `PDF2CAD-1.1.0-source.7z` | Source code | Complete source tree. |
+| `PDF2CAD-1.0.0-win64.7z` | Windows 10/11 x64 | Portable Windows build: unpack with 7-Zip and run `PDF2CAD.exe`; no Python required. |
+| `PDF2CAD-1.0.0-source.7z` | Source code | Complete source tree. |
 
 ```text
-0c907f37ef735831f0b8513d89033bba2102587796a463e8a0a593e53057131f  PDF2CAD-1.1.0-win64.7z
-3c999e1a90f65a1a7c4f1c193064a84c081ed0db792bd69b386b364f1870acb3  PDF2CAD-1.1.0-source.7z
+3776cb25e1f61b93ccd41ef78300f71bb7161b12909db9575b8c54f5cdf39953  PDF2CAD-1.0.0-win64.7z
+46ebd1ece6c30bb83403591c6c0fed819d0ffa88b760b86f8d767013432eb52a  PDF2CAD-1.0.0-source.7z
 ```
 
-**Full Changelog**: https://github.com/zly258/PDF2CAD/compare/v1.0.0...v1.1.0

@@ -48,7 +48,10 @@ pdf2cad = "pdf2cad.cli:main"
 pdf2cad-gui = "pdf2cad.cli:main"
 
 [project.urls]
-Homepage = "https://example.com/pdf2cad"
+Homepage = "https://github.com/zly258/PDF2CAD"
+Repository = "https://github.com/zly258/PDF2CAD"
+Issues = "https://github.com/zly258/PDF2CAD/issues"
+Releases = "https://github.com/zly258/PDF2CAD/releases"
 
 [tool.setuptools]
 packages = [
@@ -58,4 +61,3 @@ packages = [
     "pdf2cad.ui",
 ]
 include-package-data = true
-

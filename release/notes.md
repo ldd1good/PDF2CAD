@@ -43,8 +43,8 @@ PDF2CAD v1.0.0 提升了尺寸标注还原准确性与通用兼容性，并新�
 | `PDF2CAD-1.0.0-source.7z` | 源代码 | 完整源代码。 |
 
 ```text
-e1caef0bec3b7b5d3341b15ccdc88add8d6c6ce484707f3312dd7c4ac6573291  PDF2CAD-1.0.0-win64.7z
-6cda726ebf7344ac99abc13a8df4332caf802e09e9cd5bdaed69f5751d71892a  PDF2CAD-1.0.0-source.7z
+552a34e1e3f3c136487061520f8c2b86baf3c9de42af9d61b2cbfbe4735f7289  PDF2CAD-1.0.0-win64.7z
+82a7ecb1971de7c3b767c13cbdf0100b9fda7a88e622664a69abb7d4465d7122  PDF2CAD-1.0.0-source.7z
 ```
 
 
@@ -93,7 +93,7 @@ PDF2CAD v1.0.0 improves dimension annotation fidelity and general compatibility,
 | `PDF2CAD-1.0.0-source.7z` | Source code | Complete source tree. |
 
 ```text
-e1caef0bec3b7b5d3341b15ccdc88add8d6c6ce484707f3312dd7c4ac6573291  PDF2CAD-1.0.0-win64.7z
-6cda726ebf7344ac99abc13a8df4332caf802e09e9cd5bdaed69f5751d71892a  PDF2CAD-1.0.0-source.7z
+552a34e1e3f3c136487061520f8c2b86baf3c9de42af9d61b2cbfbe4735f7289  PDF2CAD-1.0.0-win64.7z
+82a7ecb1971de7c3b767c13cbdf0100b9fda7a88e622664a69abb7d4465d7122  PDF2CAD-1.0.0-source.7z
 ```
 

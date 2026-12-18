@@ -183,7 +183,7 @@ python -m venv .venv-build
 .venv-build\Scripts\python packaging\build_exe.py
 ```
 
-This produces a standalone onedir bundle at `dist/PDF2CAD/PDF2CAD.exe` (around 240 MB including OCR models) that runs without Python installed. `build_exe.py` also supports `--check` (environment check only) and `--clean-only`.
+This produces a standalone onedir bundle at `dist/PDF2CAD/PDF2CAD.exe` (around 255 MB including OCR models) that runs without Python installed. `build_exe.py` also supports `--check` (environment check only) and `--clean-only`.
 
 ### Development Checks
 

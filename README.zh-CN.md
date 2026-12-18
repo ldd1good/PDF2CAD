@@ -183,7 +183,7 @@ python -m venv .venv-build
 .venv-build\Scripts\python packaging\build_exe.py
 ```
 
-构建产物位于 `dist/PDF2CAD/PDF2CAD.exe`（单目录分发，含 OCR 模型约 240 MB），目标机无需安装 Python 即可双击运行。`build_exe.py` 同时支持 `--check`（仅环境体检）与 `--clean-only`（仅清理构建产物）。
+构建产物位于 `dist/PDF2CAD/PDF2CAD.exe`（单目录分发，含 OCR 模型约 255 MB），目标机无需安装 Python 即可双击运行。`build_exe.py` 同时支持 `--check`（仅环境体检）与 `--clean-only`（仅清理构建产物）。
 
 ### 开发检查
 

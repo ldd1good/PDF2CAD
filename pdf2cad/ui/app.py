@@ -34,6 +34,15 @@ _STATE = {"lang": "zh"}
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".pdf2cad")
 CONFIG_PATH = os.path.join(CONFIG_DIR, "gui.json")
 
+# 关于对话框中的链接常量（全部为真实地址，避免出现占位符）
+AUTHOR_NAME = "zly258 (zhangly1403)"
+AUTHOR_URL = "https://github.com/zly258"
+PROJECT_URL = "https://github.com/zly258/PDF2CAD"
+EMAIL = "zhangly1403@gmail.com"
+LICENSE_NAME = "GPL-3.0 License"
+LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+SPONSOR_URL = "https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377"
+
 STR = {
     "en": {
         "title": "Print PDF Drawings to DXF",
@@ -110,6 +119,16 @@ STR = {
         "btn_ok": "Save",
         "btn_cancel": "Cancel",
         "about_title": "About - {0}",
+        "about_author": "Author:",
+        "about_project": "Project:",
+        "about_email": "Email:",
+        "about_license": "License:",
+        "about_sponsor": "Sponsor:",
+        "about_sponsor_text": "爱发电 · ifdian.net",
+        "about_sponsor_hint": "Sponsorship is entirely optional and never gates any feature.",
+        "about_close": "Close",
+        "about_links": " Project, license and sponsor ",
+        "about_features": " Key features ",
         "usage_title": "Usage Guide",
         "ocr_label_rapidocr": "RapidOCR (lightweight & fast)",
         "ocr_label_paddleocr": "Baidu PaddleOCR (high accuracy)",
@@ -189,6 +208,16 @@ STR = {
         "btn_ok": "保存设置",
         "btn_cancel": "取消",
         "about_title": "关于 - {0}",
+        "about_author": "作者：",
+        "about_project": "项目：",
+        "about_email": "邮箱：",
+        "about_license": "许可证：",
+        "about_sponsor": "打赏：",
+        "about_sponsor_text": "爱发电 · ifdian.net",
+        "about_sponsor_hint": "打赏完全自愿，不影响任何功能。",
+        "about_close": "关闭",
+        "about_links": " 项目、许可证与打赏 ",
+        "about_features": " 核心功能 ",
         "usage_title": "使用说明",
         "ocr_label_rapidocr": "RapidOCR (轻量极速)",
         "ocr_label_paddleocr": "百度 PaddleOCR (高精度)",
@@ -251,52 +280,55 @@ def ocr_mode_label(mode):
     return _t("ocr_label_" + str(mode)) if "ocr_label_" + str(mode) in STR.get(_STATE["lang"], {}) else str(mode)
 
 
-def about_text():
-    """关于对话框文案（跟随当前语言）。"""
+def about_features():
+    """关于对话框中的核心功能条目（跟随当前语言）。"""
     if _STATE["lang"] == "zh":
-        return (
-            f"软件名称：{_t('title')}\n"
-            f"当前版本：v{__version__}\n"
-            f"版权所有：{__copyright__}\n\n"
-            "作者：zly258 (zhangly1403)\n"
-            "项目：https://github.com/zly258/PDF2CAD\n"
-            "邮箱：zhangly1403@gmail.com\n"
-            "许可证：GPL-3.0 License — https://www.gnu.org/licenses/gpl-3.0.html\n"
-            "打赏：爱发电 · ifdian.net — https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377\n"
-            "打赏完全自愿，不影响任何功能。\n\n"
-            "【核心功能说明】\n"
-            "1. 通用零硬编码解析：自动将打印/导出的矢量 PDF 及扫描图纸转换为标准可编辑 CAD (DXF)；\n"
-            "2. 原生标注与特殊元素识别：智能还原尺寸标注 (DIMENSION)、焊合引出线 (LEADER)、剖切符号、\n"
-            "   表面粗糙度、形位公差、基准符号、标高/坡度、技术要求块、工程表格与标题栏 (TABLE)、\n"
-            "   剖面填充区域块 (HATCH_REGION) 以及重复符号块定义归一化复用 (BLOCK / INSERT)；\n"
-            "3. 几何轮廓高精度重构：自动还原真圆 (CIRCLE)、圆弧/倒圆角 (ARC)、SVD 微线段中心线/圆弧重构；\n"
-            "4. 全自动防乱码：内置 ANSI_936 (GBK) 与 txt.shx + gbcbig.shx 国标双字库绑定，中文与工程符号零乱码；\n"
-            "5. 极简统一转换：支持单张或多张图纸统一列表管理，生成 DXF 自动带批次统一时间戳后缀。"
-        )
-    return (
+        return [
+            "通用零硬编码解析：自动将打印/导出的矢量 PDF 及扫描图纸转换为标准可编辑 CAD (DXF)；",
+            "原生标注与特殊元素识别：还原尺寸标注 (DIMENSION)、引出线 (LEADER)、剖切符号、表面粗糙度、"
+            "形位公差、基准符号、标高/坡度、技术要求块、工程表格与标题栏 (TABLE)、剖面填充 "
+            "(HATCH_REGION) 以及重复符号块归一化复用 (BLOCK / INSERT)；",
+            "几何轮廓高精度重构：还原真圆 (CIRCLE)、圆弧/倒圆角 (ARC)，SVD 微线段中心线与圆弧重构；",
+            "全自动防乱码：内置 ANSI_936 (GBK) 与 txt.shx + gbcbig.shx 国标双字库绑定，中文与工程符号零乱码；",
+            "极简统一转换：单张或多张图纸统一列表管理，生成 DXF 自动带批次统一时间戳后缀。",
+        ]
+    return [
+        "Universal zero-hardcoding parsing: converts printed/exported vector PDFs and scanned "
+        "drawings into standard editable CAD (DXF);",
+        "Native annotations & special elements: dimensions (DIMENSION), leaders (LEADER), section "
+        "marks, surface roughness, geometric tolerance frames (FCF), datums, elevation / slope marks, "
+        "technical notes, engineering tables and title blocks (TABLE), hatch regions (HATCH_REGION), "
+        "plus normalized BLOCK / INSERT reuse of repeated symbols;",
+        "High-accuracy geometry rebuild: true circles (CIRCLE), arcs / fillets (ARC), and SVD "
+        "micro-segment centre-line and arc reconstruction;",
+        "Zero-garbage encoding: ANSI_936 (GBK) with txt.shx + gbcbig.shx national fonts bound, so "
+        "Chinese and engineering symbols are never garbled;",
+        "Minimal unified workflow: single or batch drawings in one list; generated DXF files share a "
+        "batch timestamp suffix automatically.",
+    ]
+
+
+def about_text():
+    """关于对话框的纯文本文案（跟随当前语言；链接地址完整可见）。"""
+    head = (
+        f"软件名称：{_t('title')}\n"
+        f"当前版本：v{__version__}\n"
+        f"版权所有：{__copyright__}\n\n"
+        if _STATE["lang"] == "zh" else
         f"Software: {_t('title')}\n"
         f"Version: v{__version__}\n"
         f"Copyright: {__copyright__}\n\n"
-        "Author: zly258 (zhangly1403)\n"
-        "Project: https://github.com/zly258/PDF2CAD\n"
-        "Email: zhangly1403@gmail.com\n"
-        "License: GPL-3.0 License — https://www.gnu.org/licenses/gpl-3.0.html\n"
-        "Sponsor: 爱发电 · ifdian.net — https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377\n"
-        "Sponsorship is entirely optional and never gates any feature.\n\n"
-        "[Key Features]\n"
-        "1. Universal zero-hardcoding parsing: converts printed/exported vector PDFs and scanned\n"
-        "   drawings into standard editable CAD (DXF);\n"
-        "2. Native annotations & special elements: dimensions (DIMENSION), weld leaders (LEADER),\n"
-        "   section marks, surface roughness, geometric tolerance frames (FCF), datums, elevation /\n"
-        "   slope marks, technical notes, engineering tables and title blocks (TABLE), hatch regions\n"
-        "   (HATCH_REGION), plus normalized BLOCK / INSERT reuse of repeated symbols;\n"
-        "3. High-accuracy geometry rebuild: true circles (CIRCLE), arcs / fillets (ARC), SVD\n"
-        "   micro-segment centre-line and arc reconstruction;\n"
-        "4. Zero-garbage encoding: ANSI_936 (GBK) with txt.shx + gbcbig.shx national fonts bound,\n"
-        "   Chinese and engineering symbols are never garbled;\n"
-        "5. Minimal unified workflow: single or batch drawings in one list; generated DXF files share\n"
-        "   a batch timestamp suffix automatically."
     )
+    links = (
+        f"{_t('about_author')} {AUTHOR_NAME}  {AUTHOR_URL}\n"
+        f"{_t('about_project')} {PROJECT_URL}\n"
+        f"{_t('about_email')} {EMAIL}\n"
+        f"{_t('about_license')} {LICENSE_NAME}  {LICENSE_URL}\n"
+        f"{_t('about_sponsor')} {_t('about_sponsor_text')}  {SPONSOR_URL}\n"
+        f"{_t('about_sponsor_hint')}\n\n"
+    )
+    items = "\n".join(f"{i}. {s}" for i, s in enumerate(about_features(), 1))
+    return head + links + items
 
 
 def usage_text():
@@ -382,6 +414,82 @@ def _open_folder_in_explorer(path_str):
             subprocess.Popen(["xdg-open", target_dir])
     except Exception:
         pass
+
+
+def show_about_dialog(parent=None):
+    """关于对话框：项目、邮箱、许可证与打赏地址均可点击，直接打开浏览器/邮件客户端。"""
+    import wx
+    import wx.adv
+
+    dlg = wx.Dialog(parent, title=_t("about_title").format(_t("title")),
+                    size=(620, 720), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+    font_title = wx.Font(15, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD, False, "Microsoft YaHei")
+    font_normal = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL, False, "Microsoft YaHei")
+    font_bold = wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD, False, "Microsoft YaHei")
+    dlg.SetFont(font_normal)
+
+    panel = wx.Panel(dlg)
+    vbox = wx.BoxSizer(wx.VERTICAL)
+
+    lbl_name = wx.StaticText(panel, label=_t("title"))
+    lbl_name.SetFont(font_title)
+    vbox.Add(lbl_name, 0, wx.LEFT | wx.RIGHT | wx.TOP, 16)
+
+    lbl_ver = wx.StaticText(panel, label=f"v{__version__}    {__copyright__}")
+    lbl_ver.SetFont(font_normal)
+    vbox.Add(lbl_ver, 0, wx.LEFT | wx.RIGHT | wx.TOP, 16)
+
+    def _add_link(grid, row, label, url, text=None, tooltip=None):
+        grid.Add(wx.StaticText(box_links, label=label), 0, wx.ALIGN_CENTER_VERTICAL | wx.TOP, 4)
+        link = wx.adv.HyperlinkCtrl(box_links, wx.ID_ANY, text or url, url)
+        link.SetFont(font_normal)
+        link.SetToolTip(tooltip or url)
+        grid.Add(link, 1, wx.EXPAND | wx.TOP, 4)
+
+    box_links = wx.StaticBox(panel, label=_t("about_links"))
+    box_links.SetFont(font_bold)
+    s_links = wx.StaticBoxSizer(box_links, wx.VERTICAL)
+    grid = wx.FlexGridSizer(rows=5, cols=2, vgap=4, hgap=10)
+    grid.AddGrowableCol(1, 1)
+    _add_link(grid, 0, _t("about_author"), AUTHOR_URL, AUTHOR_NAME)
+    _add_link(grid, 1, _t("about_project"), PROJECT_URL)
+    _add_link(grid, 2, _t("about_email"), f"mailto:{EMAIL}", EMAIL, f"mailto:{EMAIL}")
+    _add_link(grid, 3, _t("about_license"), LICENSE_URL, LICENSE_NAME)
+    _add_link(grid, 4, _t("about_sponsor"), SPONSOR_URL, _t("about_sponsor_text"))
+    s_links.Add(grid, 1, wx.EXPAND | wx.ALL, 10)
+    hint = wx.StaticText(box_links, label=_t("about_sponsor_hint"))
+    hint.SetForegroundColour(wx.SystemSettings.GetColour(wx.SYS_COLOUR_GRAYTEXT))
+    s_links.Add(hint, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
+    vbox.Add(s_links, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 16)
+
+    box_feat = wx.StaticBox(panel, label=_t("about_features"))
+    box_feat.SetFont(font_bold)
+    s_feat = wx.StaticBoxSizer(box_feat, wx.VERTICAL)
+    txt_feat = wx.TextCtrl(box_feat, value="\n".join(f"{i}. {s}" for i, s in enumerate(about_features(), 1)),
+                           size=(-1, 220),
+                           style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_BESTWRAP | wx.BORDER_NONE)
+    txt_feat.SetFont(font_normal)
+    txt_feat.SetMinSize((460, 215))
+    # 固定高度（比例 0），确保 5 条功能说明完整可见，不被下方按钮挤压
+    s_feat.Add(txt_feat, 0, wx.EXPAND | wx.ALL, 8)
+    vbox.Add(s_feat, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.TOP, 16)
+    vbox.AddStretchSpacer(1)
+
+    btn_row = wx.BoxSizer(wx.HORIZONTAL)
+    btn_close = wx.Button(panel, wx.ID_OK, label=_t("about_close"), size=(96, 30))
+    btn_close.SetFont(font_bold)
+    btn_row.AddStretchSpacer(1)
+    btn_row.Add(btn_close, 0)
+    vbox.Add(btn_row, 0, wx.EXPAND | wx.ALL, 14)
+
+    panel.SetSizer(vbox)
+    panel.SetMinSize((580, 660))
+    dlg.SetEscapeId(wx.ID_OK)
+    dlg.CentreOnParent()
+    try:
+        dlg.ShowModal()
+    finally:
+        dlg.Destroy()
 
 
 def launch():
@@ -636,7 +744,7 @@ def launch():
             self.Bind(wx.EVT_MENU, self.on_switch_language, self.m_lang_zh)
 
             self.Bind(wx.EVT_MENU, lambda e: wx.MessageBox(usage_text(), _t("usage_title"), wx.OK | wx.ICON_INFORMATION, self), m_usage)
-            self.Bind(wx.EVT_MENU, lambda e: wx.MessageBox(about_text(), _t("about_title").format(_t("title")), wx.OK | wx.ICON_INFORMATION, self), m_about)
+            self.Bind(wx.EVT_MENU, lambda e: show_about_dialog(self), m_about)
 
             self.btn_add.Bind(wx.EVT_BUTTON, self.on_add_files)
             self.btn_add_dir.Bind(wx.EVT_BUTTON, self.on_add_folder)

@@ -195,10 +195,11 @@ python -m pdf2cad --version
 ## Community & Support
 
 - Source repository and issue tracker: [zly258/PDF2CAD](https://github.com/zly258/PDF2CAD)
-- Sponsor the author: [Afdian](https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377)
+- Author: [zly258](https://github.com/zly258)
+- Sponsor: [爱发电 (Afdian)](https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377)
 
 ## License
 
-Released under the **GNU General Public License v3.0**. See [LICENSE](./LICENSE) for the full text.
+This project is licensed under the [GNU General Public License v3.0 (GPL-3.0)](./LICENSE).
 
 Copyright (C) 2026 zhangly1403 <zhangly1403@gmail.com>

@@ -258,6 +258,12 @@ def about_text():
             f"软件名称：{_t('title')}\n"
             f"当前版本：v{__version__}\n"
             f"版权所有：{__copyright__}\n\n"
+            "作者：zly258 (zhangly1403)\n"
+            "项目：https://github.com/zly258/PDF2CAD\n"
+            "邮箱：zhangly1403@gmail.com\n"
+            "许可证：GPL-3.0 License — https://www.gnu.org/licenses/gpl-3.0.html\n"
+            "打赏：爱发电 · ifdian.net — https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377\n"
+            "打赏完全自愿，不影响任何功能。\n\n"
             "【核心功能说明】\n"
             "1. 通用零硬编码解析：自动将打印/导出的矢量 PDF 及扫描图纸转换为标准可编辑 CAD (DXF)；\n"
             "2. 原生标注与特殊元素识别：智能还原尺寸标注 (DIMENSION)、焊合引出线 (LEADER)、剖切符号、\n"
@@ -265,13 +271,18 @@ def about_text():
             "   剖面填充区域块 (HATCH_REGION) 以及重复符号块定义归一化复用 (BLOCK / INSERT)；\n"
             "3. 几何轮廓高精度重构：自动还原真圆 (CIRCLE)、圆弧/倒圆角 (ARC)、SVD 微线段中心线/圆弧重构；\n"
             "4. 全自动防乱码：内置 ANSI_936 (GBK) 与 txt.shx + gbcbig.shx 国标双字库绑定，中文与工程符号零乱码；\n"
-            "5. 极简统一转换：支持单张或多张图纸统一列表管理，生成 DXF 自动带批次统一时间戳后缀。\n\n"
-            "打赏支持 (爱发电)：https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377"
+            "5. 极简统一转换：支持单张或多张图纸统一列表管理，生成 DXF 自动带批次统一时间戳后缀。"
         )
     return (
         f"Software: {_t('title')}\n"
         f"Version: v{__version__}\n"
         f"Copyright: {__copyright__}\n\n"
+        "Author: zly258 (zhangly1403)\n"
+        "Project: https://github.com/zly258/PDF2CAD\n"
+        "Email: zhangly1403@gmail.com\n"
+        "License: GPL-3.0 License — https://www.gnu.org/licenses/gpl-3.0.html\n"
+        "Sponsor: 爱发电 · ifdian.net — https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377\n"
+        "Sponsorship is entirely optional and never gates any feature.\n\n"
         "[Key Features]\n"
         "1. Universal zero-hardcoding parsing: converts printed/exported vector PDFs and scanned\n"
         "   drawings into standard editable CAD (DXF);\n"
@@ -284,8 +295,7 @@ def about_text():
         "4. Zero-garbage encoding: ANSI_936 (GBK) with txt.shx + gbcbig.shx national fonts bound,\n"
         "   Chinese and engineering symbols are never garbled;\n"
         "5. Minimal unified workflow: single or batch drawings in one list; generated DXF files share\n"
-        "   a batch timestamp suffix automatically.\n\n"
-        "Sponsor / Donate (Afdian): https://ifdian.net/order/create?user_id=3db8e630e6dc11f1b37452540025c377"
+        "   a batch timestamp suffix automatically."
     )
 
 

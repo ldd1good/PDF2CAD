@@ -21,7 +21,7 @@ PDF2CAD converts printed or exported vector PDFs, scanned PDFs, and raster image
 | High-accuracy geometry and block reuse | Fits true circles, arcs, fillets, and intersection curves; reconstructs centerlines and arcs via SVD; deduplicates repeated symbol blocks with `INSERT` references. |
 | Three-tier OCR with SHX topology | Decodes pure digits and single-stroke engineering glyphs via built-in geometric topology, backed by bundled offline RapidOCR, optional PaddleOCR, or an OpenAI-compatible LLM/VLM endpoint. |
 | Automatic raster fallback for scans | Processes image inputs and vector-less scanned PDFs with Otsu binarisation, morphological skeleton tracing, and Hough circle detection. |
-| Bilingual desktop GUI and CLI | Ships a drag-and-drop wxPython GUI (English / Simplified Chinese, saved in `~/.pdf2cad/gui.json`) alongside a scriptable CLI and Python API. |
+| Bilingual desktop GUI and CLI | Ships a drag-and-drop wxPython GUI (Simplified Chinese default / English, saved in `~/.pdf2cad/gui.json`) alongside a scriptable CLI and Python API. |
 
 ## Architecture
 
@@ -173,7 +173,7 @@ Pure digits and single-stroke engineering glyphs are decoded first by the built-
 - `LLM_API_URL`, `LLM_MODEL`, `LLM_API_KEY`: Default LLM endpoint configuration.
 - `DXF_LWPOLYLINE`: Set to `1`, `true`, or `yes` to enable `LWPOLYLINE` output by default.
 - `PDF2CAD_SMOKE_PDF`: Optional path to a sample drawing used by `packaging/build_exe.py` for end-to-end smoke testing.
-- `~/.pdf2cad/gui.json`: Stores GUI preferences such as the selected interface language (`Language` menu, English by default) and OCR configuration (`OCR Config` menu).
+- `~/.pdf2cad/gui.json`: Stores GUI preferences such as the selected interface language (`Language` menu, Simplified Chinese by default) and OCR configuration (`OCR Config` menu).
 
 ### Building the Windows Executable
 

@@ -21,7 +21,7 @@ PDF2CAD 可将打印或导出的矢量 PDF、扫描件 PDF 及光栅图像图纸
 | 高精度几何拟合与块复用 | 拟合真圆、圆弧、倒圆角与相贯线，基于 SVD 点云重建中心线与圆弧，并对重复符号块归一化后以 `INSERT` 实例化复用。 |
 | 三选一 OCR 与 SHX 拓扑解析 | 纯数字与单线工程字形优先走内置几何拓扑引擎解析，复杂文本支持内置离线 RapidOCR、可选百度 PaddleOCR 或 OpenAI 兼容 LLM/VLM 接口。 |
 | 扫描件自动光栅回退 | 图像输入与无矢量路径的扫描件 PDF 自动走光栅管线，执行 Otsu 二值化、形态学骨架细化与 Hough 圆检测。 |
-| 双语桌面界面与命令行 | 提供支持拖拽的 wxPython 极简界面（英文/简体中文，配置保存在 `~/.pdf2cad/gui.json`），同时提供命令行批量处理与 Python API。 |
+| 双语桌面界面与命令行 | 提供支持拖拽的 wxPython 极简界面（简体中文（默认）/ 英文，配置保存在 `~/.pdf2cad/gui.json`），同时提供命令行批量处理与 Python API。 |
 
 ## 架构设计
 
@@ -173,7 +173,7 @@ print(stats)
 - `LLM_API_URL`、`LLM_MODEL`、`LLM_API_KEY`：LLM 接口默认配置。
 - `DXF_LWPOLYLINE`：设为 `1`、`true` 或 `yes` 时默认启用 `LWPOLYLINE` 输出。
 - `PDF2CAD_SMOKE_PDF`：可选，指定 `packaging/build_exe.py` 打包后进行端到端冒烟测试的示例图纸路径。
-- `~/.pdf2cad/gui.json`：记录图形界面偏好，包括界面语言（`Language` 菜单，默认英文）与 OCR 配置（`OCR配置` 菜单）。
+- `~/.pdf2cad/gui.json`：记录图形界面偏好，包括界面语言（`Language` 菜单，默认简体中文）与 OCR 配置（`OCR配置` 菜单）。
 
 ### 打包 Windows 可执行程序
 

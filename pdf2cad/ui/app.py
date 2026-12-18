@@ -10,10 +10,10 @@
 #
 # 您应已随本程序收到 GNU 通用公共许可证副本；若无，请见
 # <https://www.gnu.org/licenses/>。
-"""纯正 wxPython 极简桌面 GUI（英文 / 中文双语，默认英文，语言选择持久化记忆）。
+"""纯正 wxPython 极简桌面 GUI（中文 / 英文双语，默认中文，语言选择持久化记忆）。
 
 语言规则：
-- 默认 English；通过菜单 Language -> 中文（简体） 即时切换并重建界面；
+- 默认中文（简体）；通过菜单 语言 -> English 即时切换并重建界面；
 - 语言选择写入 `~/.pdf2cad/gui.json`，下次启动自动恢复上次选择。
 """
 import json
@@ -27,10 +27,10 @@ from ..version import __version__, __copyright__
 
 
 # ==============================================================================
-# 多语言状态与持久化（默认英文，切换后记住）
+# 多语言状态与持久化（默认中文，切换后记住）
 # ==============================================================================
 
-_STATE = {"lang": "en"}
+_STATE = {"lang": "zh"}
 CONFIG_DIR = os.path.join(os.path.expanduser("~"), ".pdf2cad")
 CONFIG_PATH = os.path.join(CONFIG_DIR, "gui.json")
 
@@ -208,7 +208,7 @@ def current_language():
 
 
 def load_gui_config():
-    """读取 GUI 持久化配置（不存在或损坏时返回空 dict，保持默认英文）。"""
+    """读取 GUI 持久化配置（不存在或损坏时返回空 dict，保持默认中文）。"""
     try:
         with open(CONFIG_PATH, "r", encoding="utf-8") as fh:
             data = json.load(fh)
@@ -230,9 +230,9 @@ def save_gui_config(data):
 
 
 def apply_saved_language():
-    """启动时恢复上次语言；无记录或值非法则保持默认英文。"""
+    """启动时恢复上次语言；无记录或值非法则保持默认中文。"""
     saved = load_gui_config().get("language")
-    _STATE["lang"] = saved if saved in ("en", "zh") else "en"
+    _STATE["lang"] = saved if saved in ("en", "zh") else "zh"
     return _STATE["lang"]
 
 
